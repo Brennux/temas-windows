@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por gerar.js a partir de gerador/temas.js: edite lá e rode "node gerar.js". -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+  <sys:String x:Key="Tema.Nome">Flash</sys:String>
+  <sys:String x:Key="Tema.FrasePesquisa">Pesquise na velocidade da luz</sys:String>
+
+  <SolidColorBrush x:Key="Cor.Texto" Color="#FFFFFFFF"/>
+  <SolidColorBrush x:Key="Cor.TextoSuave" Color="#FFFFE9B0"/>
+  <SolidColorBrush x:Key="Cor.Destaque" Color="#FFFFC21A"/>
+  <SolidColorBrush x:Key="Cor.Indicador" Color="#B3FFE066"/>
+  <SolidColorBrush x:Key="Cor.IndicadorAtivo" Color="#FFFFD233"/>
+  <SolidColorBrush x:Key="Cor.Alerta" Color="#FFFFFFFF"/>
+  <SolidColorBrush x:Key="Cor.Hover" Color="#33FFD233"/>
+  <SolidColorBrush x:Key="Cor.Ativo" Color="#4DFFD233"/>
+  <SolidColorBrush x:Key="Cor.Cartao" Color="#B32A0206"/>
+
+  <BitmapImage x:Key="Img.Iniciar" UriSource="iniciar.png" CacheOption="OnLoad"/>
+  <BitmapImage x:Key="Img.IniciarHover" UriSource="iniciar-hover.png" CacheOption="OnLoad"/>
+  <BitmapImage x:Key="Img.Textura" UriSource="textura.png" CacheOption="OnLoad"/>
+  <BitmapImage x:Key="Img.Menu" UriSource="menu.png" CacheOption="OnLoad"/>
+
+  <!-- Dock: vidro fumê com a textura do herói por cima -->
+  <LinearGradientBrush x:Key="Dock.Fundo" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#B87A0610" Offset="0"/>
+    <GradientStop Color="#D93D0308" Offset="1"/>
+  </LinearGradientBrush>
+  <ImageBrush x:Key="Dock.Textura" ImageSource="{StaticResource Img.Textura}" Stretch="UniformToFill" Opacity="0.42"/>
+  <LinearGradientBrush x:Key="Dock.Brilho" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#33FFFFFF" Offset="0"/>
+    <GradientStop Color="#00FFFFFF" Offset="0.5"/>
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="Borda" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#FFFFC21A" Offset="0"/>
+    <GradientStop Color="#FFFF6A00" Offset="1"/>
+  </LinearGradientBrush>
+
+  <!-- Menu Iniciar -->
+  <LinearGradientBrush x:Key="Menu.Fundo" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#F23D0308" Offset="0"/>
+    <GradientStop Color="#F27A0610" Offset="1"/>
+  </LinearGradientBrush>
+  <ImageBrush x:Key="Menu.Arte" ImageSource="{StaticResource Img.Menu}" Stretch="UniformToFill" Opacity="0.5"/>
+  <SolidColorBrush x:Key="Menu.Caixa" Color="#E62A0206"/>
+  <SolidColorBrush x:Key="Menu.Rodape" Color="#66000000"/>
+
+  <!-- Prévia das janelas e menus de contexto (opacos) -->
+  <SolidColorBrush x:Key="Previa.Fundo" Color="#FF3D0308"/>
+
+  <FontFamily x:Key="Fonte.Relogio">Bahnschrift</FontFamily>
+  <FontWeight x:Key="Fonte.Relogio.Peso">Bold</FontWeight>
+  <FontStyle x:Key="Fonte.Relogio.Estilo">Italic</FontStyle>
+</ResourceDictionary>

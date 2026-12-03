@@ -1,0 +1,111 @@
+# Tema Homem-Aranha - Windows 11 Notification Center Styler
+# Cole TODO este texto em: Windhawk > mod > Settings > Textual mode, e clique em Save.
+theme: ''
+styleConstants:
+  - corPrincipal=#FFD2161E
+  - corEscura=#FF6B0710
+  - corSecundaria=#FF1E3A8A
+  - corSecundariaEscura=#FF0B1640
+  - corDestaque=#FFFF3B3B
+  - corIndicador=#B3FFFFFF
+  - corIndicadorAtivo=#FF5AB0FF
+  - corTexto=#FFFFFFFF
+  - corTextoSuave=#FFE3E7FF
+  - corPainel1=#F20B1640
+  - corPainel2=#F24A0810
+  - corBorda1=#FFE23636
+  - corBorda2=#FF2F5BD6
+  - corHover=#33FFFFFF
+  - corAtivo1=#4DFFFFFF
+  - corAtivo2=#14FFFFFF
+  - corAlerta=#FFFFC400
+  - corCartao=#B30A1030
+  - corCaixa=#D90A1030
+  - raio=8
+  - painel=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corPainel1" Offset="0"/><GradientStop Color="$corPainel2" Offset="1"/></LinearGradientBrush>
+  - borda=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corBorda1" Offset="0"/><GradientStop Color="$corBorda2" Offset="1"/></LinearGradientBrush>
+  - ativo=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="$corAtivo1" Offset="0"/><GradientStop Color="$corAtivo2" Offset="1"/></LinearGradientBrush>
+controlStyles:
+  # --- Painéis: notificações, calendário, configurações rápidas e mídia
+  - target: Grid#NotificationCenterGrid
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: Grid#CalendarCenterGrid
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: Grid#ControlCenterRegion
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: Grid#MediaTransportControlsRegion
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: Border#CalendarHeaderMinimizedOverlay, ScrollViewer#CalendarControlScrollViewer, Grid#FocusGrid, Grid#L1Grid > Border, Grid#MediaTransportControlsRoot
+    styles:
+      - Background=Transparent
+  # --- Notificações e avisos (toasts)
+  - target: Border#ItemOpaquePlating
+    styles:
+      - Background:=<SolidColorBrush Color="$corCartao"/>
+  - target: ActionCenter.FlexibleItemView, Border#ItemOpaquePlating
+    styles:
+      - CornerRadius=$raio
+  - target: Border#ToastBackgroundBorder, Border#ToastBackgroundBorder2
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: TextBlock#SenderName
+    styles:
+      - Foreground=$corDestaque
+      - FontWeight=SemiBold
+  # --- Configurações rápidas (Wi-Fi, volume, brilho)
+  - target: Grid#HorizontalTemplate > Rectangle#HorizontalDecreaseRect
+    styles:
+      - Fill=$corIndicadorAtivo
+  - target: Grid#FooterGrid
+    styles:
+      - Background:=<SolidColorBrush Color="$corCartao"/>
+  # --- Jump lists (clique direito nos apps da barra)
+  - target: Border#JumpListRestyledAcrylic
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=12
+  - target: JumpViewUI.JumpListListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder, JumpViewUI.SystemItemListViewItem > Grid#LayoutRoot@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius=6
+      - Background@PointerOver:=<SolidColorBrush Color="$corHover"/>
+      - Background@Pressed:=$ativo
+  - target: TextBlock#HeadingTextBlock
+    styles:
+      - Foreground=$corDestaque
+  # --- Menus de contexto e dicas
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=$raio
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=$raio
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=6

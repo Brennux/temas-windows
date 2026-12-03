@@ -1,0 +1,205 @@
+# Tema Homem-Aranha - Windows 11 Taskbar Styler
+# Cole TODO este texto em: Windhawk > mod > Settings > Textual mode, e clique em Save.
+theme: ''
+styleConstants:
+  - pasta=C:\Users\breno\Documents\Projetos\temas-windows\temas\homem-aranha\assets
+  - corPrincipal=#FFD2161E
+  - corEscura=#FF6B0710
+  - corSecundaria=#FF1E3A8A
+  - corSecundariaEscura=#FF0B1640
+  - corDestaque=#FFFF3B3B
+  - corIndicador=#B3FFFFFF
+  - corIndicadorAtivo=#FF5AB0FF
+  - corTexto=#FFFFFFFF
+  - corTextoSuave=#FFE3E7FF
+  - corPainel1=#F20B1640
+  - corPainel2=#F24A0810
+  - corBorda1=#FFE23636
+  - corBorda2=#FF2F5BD6
+  - corHover=#33FFFFFF
+  - corAtivo1=#4DFFFFFF
+  - corAtivo2=#14FFFFFF
+  - corAlerta=#FFFFC400
+  - corCartao=#B30A1030
+  - corCaixa=#D90A1030
+  - raio=8
+  - painel=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corPainel1" Offset="0"/><GradientStop Color="$corPainel2" Offset="1"/></LinearGradientBrush>
+  - borda=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corBorda1" Offset="0"/><GradientStop Color="$corBorda2" Offset="1"/></LinearGradientBrush>
+  - ativo=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="$corAtivo1" Offset="0"/><GradientStop Color="$corAtivo2" Offset="1"/></LinearGradientBrush>
+controlStyles:
+  # --- Fundo da barra (imagem por cima de um degradê de reserva)
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid
+    styles:
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corEscura" Offset="0"/><GradientStop Color="$corPrincipal" Offset="1"/></LinearGradientBrush>
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=<ImageBrush Stretch="UniformToFill" AlignmentX="Left" ImageSource="$pasta\barra-de-tarefas.png"/>
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill:=$borda
+  # --- Botão Iniciar com o emblema do herói
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - Background@InactiveNormal:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar.png"/>
+      - Background@InactivePointerOver:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar-hover.png"/>
+      - Background@InactivePressed:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar-pressionado.png"/>
+      - Background@ActiveNormal:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar-hover.png"/>
+      - Background@ActivePointerOver:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar-hover.png"/>
+      - Background@ActivePressed:=<ImageBrush Stretch="Uniform" ImageSource="$pasta\iniciar-pressionado.png"/>
+  - target: Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Grid > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon, Taskbar.ExperienceToggleButton#LaunchListButton[AutomationProperties.AutomationId=StartButton] > Taskbar.TaskListButtonPanel > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#Icon
+    styles:
+      - Visibility=Collapsed
+  # --- Botões dos apps abertos
+  - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=$raio
+      - Background@InactivePointerOver:=<SolidColorBrush Color="$corHover"/>
+      - Background@InactivePressed:=<SolidColorBrush Color="$corHover"/>
+      - Background@ActiveNormal:=$ativo
+      - Background@ActivePointerOver:=$ativo
+      - Background@ActivePressed:=$ativo
+      - Background@MultiWindowPointerOver:=<SolidColorBrush Color="$corHover"/>
+      - Background@MultiWindowActive:=$ativo
+      - Background@RequestingAttention:=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="$corAlerta" Offset="0"/><GradientStop Color="$corEscura" Offset="1"/></LinearGradientBrush>
+  - target: Border#MultiWindowElement
+    styles:
+      - CornerRadius=$raio
+      - Background:=<SolidColorBrush Color="$corHover"/>
+  - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
+    styles:
+      - Fill=$corIndicador
+      - Height=3
+      - RadiusX=1.5
+      - RadiusY=1.5
+      - Fill@ActiveRunningIndicator=$corIndicadorAtivo
+      - Width@ActiveRunningIndicator=20
+      - Fill@RequestingAttentionRunningIndicator=$corAlerta
+  - target: TextBlock#LabelControl
+    styles:
+      - Foreground=$corTexto
+  - target: Rectangle#DeterminateProgressBarIndicator
+    styles:
+      - Fill=$corIndicadorAtivo
+  - target: Rectangle#IndeterminateProgressBarIndicator, Rectangle#IndeterminateProgressBarIndicator2
+    styles:
+      - Fill=$corIndicadorAtivo
+  # --- Miniaturas das janelas (ao passar o mouse nos apps)
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=Transparent
+  - target: Border#HoverFlyoutBackground
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  - target: Taskbar.TaskItemThumbnailView > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver:=<SolidColorBrush Color="$corHover"/>
+      - CornerRadius=$raio
+  - target: TextBlock#DisplayNameTextBlock
+    styles:
+      - Foreground=$corTexto
+  # --- Bandeja do sistema e relógio
+  - target: TextBlock#TimeInnerTextBlock
+    styles:
+      - Foreground=$corTexto
+      - FontFamily=Segoe UI
+      - FontWeight=Black
+  - target: TextBlock#DateInnerTextBlock
+    styles:
+      - Foreground=$corTextoSuave
+      - FontFamily=Segoe UI
+      - FontWeight=SemiBold
+  - target: SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - CornerRadius=$raio
+      - Background@PointerOver:=<SolidColorBrush Color="$corHover"/>
+      - Background@Pressed:=<SolidColorBrush Color="$corHover"/>
+      - Background@Checked:=$ativo
+      - Background@CheckedPointerOver:=$ativo
+      - Background@CheckedPressed:=$ativo
+  - target: SystemTray.NotifyIconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.IconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid@ > Border#BackgroundBorder
+    styles:
+      - CornerRadius=$raio
+      - Background@PointerOver:=<SolidColorBrush Color="$corHover"/>
+      - Background@Pressed:=<SolidColorBrush Color="$corHover"/>
+      - Background@CheckedNormal:=$ativo
+  - target: Border#OverflowFlyoutBackgroundBorder
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  - target: Grid#ContainerGrid@ > Rectangle#ShowDesktopPipe
+    styles:
+      - Fill@PointerOver=$corDestaque
+      - Width=3
+  # --- Alt+Tab e Visão de Tarefas (Win+Tab)
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=2
+  - target: TextBlock#DisplayName
+    styles:
+      - Foreground=$corTexto
+  - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
+    styles:
+      - Background:=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1" Opacity="0.85"><GradientStop Color="$corSecundariaEscura" Offset="0"/><GradientStop Color="$corEscura" Offset="1"/></LinearGradientBrush>
+  # --- Popups de volume/brilho, idioma e Snap Layouts
+  - target: Grid#ConfirmatorMainGrid
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  - target: Windows.UI.Xaml.Shapes.Rectangle#HorizontalDecreaseRect
+    styles:
+      - Fill=$corIndicadorAtivo
+  - target: TextBlock#volumeLevelText
+    styles:
+      - Foreground=$corTexto
+      - FontFamily=Segoe UI
+      - FontWeight=Black
+  - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  - target: WindowsInternal.ComposableShell.Experiences.TextInput.Common.InputSwitcher > ContentControl > ContentPresenter > Grid > Grid
+    styles:
+      - Background=Transparent
+      - BorderBrush=Transparent
+  - target: Border#SnapPickerBorder
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  - target: Border#SnapBarBorder
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=$raio
+  # --- Menus de contexto e dicas
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=$raio
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=$raio
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=6

@@ -1,0 +1,123 @@
+# Tema Homem-Aranha - Windows 11 Start Menu Styler
+# Cole TODO este texto em: Windhawk > mod > Settings > Textual mode, e clique em Save.
+theme: ''
+styleConstants:
+  - pasta=C:\Users\breno\Documents\Projetos\temas-windows\temas\homem-aranha\assets
+  - corPrincipal=#FFD2161E
+  - corEscura=#FF6B0710
+  - corSecundaria=#FF1E3A8A
+  - corSecundariaEscura=#FF0B1640
+  - corDestaque=#FFFF3B3B
+  - corIndicador=#B3FFFFFF
+  - corIndicadorAtivo=#FF5AB0FF
+  - corTexto=#FFFFFFFF
+  - corTextoSuave=#FFE3E7FF
+  - corPainel1=#F20B1640
+  - corPainel2=#F24A0810
+  - corBorda1=#FFE23636
+  - corBorda2=#FF2F5BD6
+  - corHover=#33FFFFFF
+  - corAtivo1=#4DFFFFFF
+  - corAtivo2=#14FFFFFF
+  - corAlerta=#FFFFC400
+  - corCartao=#B30A1030
+  - corCaixa=#D90A1030
+  - raio=8
+  - painel=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corPainel1" Offset="0"/><GradientStop Color="$corPainel2" Offset="1"/></LinearGradientBrush>
+  - borda=<LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="$corBorda1" Offset="0"/><GradientStop Color="$corBorda2" Offset="1"/></LinearGradientBrush>
+  - ativo=<LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="$corAtivo1" Offset="0"/><GradientStop Color="$corAtivo2" Offset="1"/></LinearGradientBrush>
+controlStyles:
+  # --- Fundo do menu Iniciar (arte do tema por cima de um degradê de reserva)
+  - target: Border#AcrylicBorder
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=2
+      - CornerRadius=12
+  - target: Border#AcrylicOverlay
+    styles:
+      - Background:=<ImageBrush Stretch="UniformToFill" ImageSource="$pasta\menu-iniciar.png"/>
+      - Opacity=1
+      - CornerRadius=12
+  - target: Border#StartDropShadow, Border#RootGridDropShadow, Border#DropShadow
+    styles:
+      - CornerRadius=12
+  # --- Caixa de pesquisa do Iniciar
+  - target: StartMenu.SearchBoxToggleButton > Grid > Border#BorderElement, StartDocked.SearchBoxToggleButton > Grid > Border#BorderElement
+    styles:
+      - Background:=<SolidColorBrush Color="$corCaixa"/>
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=18
+  - target: TextBlock#PlaceholderText
+    styles:
+      - Text=Com grandes poderes... vem uma grande pesquisa
+      - Foreground=$corTextoSuave
+  # --- Textos, títulos e ícones
+  - target: TextBlock#PinnedListHeaderText
+    styles:
+      - Foreground=$corDestaque
+      - FontWeight=Bold
+  - target: TextBlock#AllAppsHeading
+    styles:
+      - Foreground=$corDestaque
+      - FontWeight=Bold
+  - target: TextBlock#AppDisplayName
+    styles:
+      - Foreground=$corTexto
+  - target: FontIcon > Grid > TextBlock
+    styles:
+      - Foreground=$corDestaque
+  - target: Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder
+    styles:
+      - CornerRadius=$raio
+  # --- Barra inferior (usuário e botão de desligar)
+  - target: Grid#NavPanePlaceholder
+    styles:
+      - Background:=<SolidColorBrush Color="$corCartao"/>
+      - BorderBrush:=$borda
+      - BorderThickness=0,1,0,0
+  - target: StartDocked.NavigationPaneView#NavigationPane
+    styles:
+      - Background:=<SolidColorBrush Color="$corCartao"/>
+  # --- Menu de pesquisa (ícone de lupa / Win+S)
+  - target: Border#AppBorder, Border#AccentAppBorder
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=2
+      - CornerRadius=12
+  - target: Border#LayerBorder, Border#AccentLayerBorder
+    styles:
+      - Visibility=Collapsed
+  - target: Grid#OuterBorderGrid
+    styles:
+      - CornerRadius=12
+  - target: Border#dropshadow
+    styles:
+      - CornerRadius=12
+  - target: Border#TaskbarSearchBackground
+    styles:
+      - Background:=<SolidColorBrush Color="$corCaixa"/>
+      - BorderBrush:=$borda
+      - BorderThickness=1.5
+      - CornerRadius=18
+  - target: TextBlock#PlaceholderTextContentPresenter
+    styles:
+      - Foreground=$corTextoSuave
+  # --- Menus de contexto e dicas
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=$raio
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=$raio
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background:=$painel
+      - BorderBrush:=$borda
+      - BorderThickness=1
+      - CornerRadius=6
